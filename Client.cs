@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Globalization;
 
 namespace BankAccount
 {
@@ -14,12 +15,9 @@ namespace BankAccount
         {
             AccountNumber = number;
             AccountName = name;
-            AccountBalance = 0.0;
         }
-        public Client(int number, string name, double balance)
+        public Client(int number, string name, double balance) : this(number, name)
         {
-            AccountNumber = number;
-            AccountName = name;
             AccountBalance = balance;
         }
 
@@ -33,5 +31,9 @@ namespace BankAccount
             AccountBalance -= (withdrawn + 5.0);
         }
 
+        public override string ToString()
+        {
+            return "Conta: " + AccountNumber + ", Titular: " + AccountName + ", Saldo: " + AccountBalance.ToString("F2", CultureInfo.InvariantCulture);
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace BankAccount
 {
@@ -6,29 +7,29 @@ namespace BankAccount
     {
         static void Main(string[] args)
         {
-            int account;
-            string name;
-            double deposit = 0.0;
-            char choice;
-
+;
+            Client x;
             Console.Write("Numero da conta: ");
-            account = int.Parse(Console.ReadLine());
+            int account = int.Parse(Console.ReadLine());
 
             Console.Write("Nome do titular: ");
-            name = Console.ReadLine();
+            string name = Console.ReadLine();
 
             Console.Write("Vai ter deposito inicial? (s/n) ");
-            choice = char.Parse(Console.ReadLine());
+            char choice = char.Parse(Console.ReadLine());
 
             if (choice == 's')
             {
                 Console.Write("Digite o valor do deposito: ");
-                deposit = double.Parse(Console.ReadLine());
+                double deposit = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+                x = new Client(account, name, deposit);
+            }
+            else
+            {
+                x = new Client(account, name);
             }
 
-            Client x = new Client(account, name, deposit);
-
-            Console.WriteLine($"{x.AccountName}, {x.AccountNumber}, {x.AccountBalance.ToString("F2")}");
+            Console.WriteLine($"Dados da conta \n {x}");
 
             Console.Write("Quer fazer outro deposito? (s/n) ");
             choice = char.Parse(Console.ReadLine());
@@ -36,11 +37,11 @@ namespace BankAccount
             if (choice == 's')
             {
                 Console.Write("Digite o valor do deposito: ");
-                deposit = double.Parse(Console.ReadLine());
+                double deposit = double.Parse(Console.ReadLine());
                 x.Deposit(deposit);
             }
 
-            Console.WriteLine($"{x.AccountName}, {x.AccountNumber}, {x.AccountBalance.ToString("F2")}");
+            Console.WriteLine($"Dados atualizados da conta \n {x}");
 
             Console.Write("Quer fazer ou saque? (s/n) ");
             choice = char.Parse(Console.ReadLine());
@@ -52,7 +53,7 @@ namespace BankAccount
                 x.Withdrawn(withdrawn);
             }
 
-            Console.WriteLine($"{x.AccountName}, {x.AccountNumber}, {x.AccountBalance.ToString("F2")}");
+            Console.WriteLine($"Dados atualizados da conta \n {x}");
         }
     }
 
